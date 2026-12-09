@@ -24,7 +24,16 @@ import re
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(BASE, "tools")
 OUT = os.path.join(BASE, "outputs")
-NODE = r"C:\Users\Jubin\.workbuddy\binaries\node\versions\22.22.2\node.exe"
+# node 版本目录会随升级变化，别写死版本号
+def _find_node():
+    p = shutil.which("node")
+    if p:
+        return p
+    import glob
+    cand = sorted(glob.glob(r"C:\Users\Jubin\.workbuddy\binaries\node\versions\*\node.exe"))
+    return cand[-1] if cand else "node"
+
+NODE = _find_node()
 PY = sys.executable
 XLSM = r"C:\Users\Jubin\Desktop\车辆维修，油耗\油耗考核10月_宏.xlsm"
 SHEETS = ["干线油耗", "华北油耗", "华东油耗", "华南油耗"]
