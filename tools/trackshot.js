@@ -65,7 +65,10 @@ async function getBrowser() {
       headless: false,
       viewport: null,
       args: [`--remote-debugging-port=${PORT}`, '--start-maximized', '--disable-blink-features=AutomationControlled',
-        '--no-first-run', '--no-default-browser-check'],
+        '--no-first-run', '--no-default-browser-check',
+        // 本机 DNS 把 e6yun 域名解析到内网地址(10.96.x.x)，Chrome 157+ 的 Local Network Access
+        // 会拦截「公网页面→内网地址」的 XHR，导致页面加载不出来。关掉这项检查才能正常取数。
+        '--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests,PrivateNetworkAccessSendPreflights'],
       ignoreDefaultArgs: ['--enable-automation'],
     });
     return { b: ctx.browser(), own: true, ctx };
